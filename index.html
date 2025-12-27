@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Resume Analyzer</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+    padding: 30px;
+}
+.container {
+    max-width: 800px;
+    background: white;
+    padding: 25px;
+    margin: auto;
+    border-radius: 8px;
+}
+textarea {
+    width: 100%;
+    height: 150px;
+    margin-top: 10px;
+    padding: 10px;
+}
+button {
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    background: #007bff;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+.result {
+    margin-top: 25px;
+    background: #eef2f5;
+    padding: 15px;
+    border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>AI Resume Analyzer (ATS Checker)</h2>
+
+    <p><b>Paste Resume Text</b></p>
+    <textarea id="resume"></textarea>
+
+    <p><b>Paste Job Description</b></p>
+    <textarea id="job"></textarea>
+
+    <button id="analyzeBtn">Analyze Resume</button>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+document.getElementById("analyzeBtn").addEventListener("click", function () {
+
+    const resume = document.getElementById("resume").value.toLowerCase();
+    const job = document.getElementById("job").value.toLowerCase();
+    const result = document.getElementById("result");
+
+    if (resume === "" || job === "") {
+        result.innerHTML = "<b style='color:red'>Please paste both Resume and Job Description.</b>";
+        return;
+    }
+
+    const resumeWords = resume.split(/\W+/);
+    const jobWords = job.split(/\W+/);
+
+    const uniqueJobWords = [...new Set(jobWords)];
+    let matched = [];
+
+    for (let word of uniqueJobWords) {
+        if (word.length > 2 && resumeWords.includes(word)) {
+            matched.push(word);
+        }
+    }
+
+    const score = Math.round((matched.length / uniqueJobWords.length) * 100);
+
+    result.innerHTML = `
+        <h3>ATS Score: ${score}%</h3>
+        <p><b>Matched Keywords:</b></p>
+        <p>${matched.join(", ")}</p>
+    `;
+});
+</script>
+
+</body>
+</html>
